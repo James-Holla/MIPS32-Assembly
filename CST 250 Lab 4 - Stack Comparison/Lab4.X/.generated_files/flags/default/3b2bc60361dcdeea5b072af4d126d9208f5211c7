@@ -1,0 +1,1 @@
+ $(MP_EXTRA_CC_PRE)  -g -x c -c -mprocessor=$(MP_PROCESSOR_OPTION)  -fno-common   -DXPRJ_default=$(CND_CONF)    $(COMPARISON_BUILD)  -mdfp="${DFP_DIR}"  C:\Users\holla\OneDrive\AppData\Desktop\24-28 Oregon Tech\Sophomore Year (25-26)\2025 Fall\CST 250 (Assembly Lang)\Labs\Lab4.X\main.c

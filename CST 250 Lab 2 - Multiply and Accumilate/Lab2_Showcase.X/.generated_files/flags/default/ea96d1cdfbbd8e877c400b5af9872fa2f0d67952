@@ -1,0 +1,1 @@
+$(MP_EXTRA_AS_PRE)  -c -mprocessor=$(MP_PROCESSOR_OPTION) -DXPRJ_default=$(CND_CONF)    -Wa,--defsym=__MPLAB_BUILD=1$(MP_EXTRA_AS_POST),--gdwarf-2 -mdfp="${DFP_DIR}"C:\Users\holla\OneDrive\AppData\Desktop\24-28 Oregon Tech\Sophomore Year (25-26)\2025 Fall\CST 250 (Assembly Lang)\Labs\Lab2_Showcase.X\Lab2_Showcase.S

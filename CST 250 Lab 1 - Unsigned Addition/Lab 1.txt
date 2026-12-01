@@ -1,0 +1,109 @@
+// Author: James Holland
+// Project: Part A of Lab 1: Addition of Unsigned Integers
+
+#include <xc.h>
+
+.global main
+.set noreorder
+    
+.data
+
+    var_a: .word 0x7fffffff
+    var_b: .space 4
+    var_c: .space 4
+
+.text
+.ent main
+main:
+    
+    li t0, 0x10000000 // load immediate; moved value of var_a into t0
+    la t1,var_b // load address; loading the address of var_b into t1
+    sw t0,0(t1) // putting the address of t0 into t1
+     
+    la t1, var_a // load immediate; moved value of var_a into t1
+    lw t1,0(t1) // load word; loading address of t1 into t1
+
+    addu t0, t0, t1 // adding up t0 + t1 into t0
+    
+    la t1,var_c // putting address var_c into t1
+    sw t0, 0(t1) // store word: t0 into t1
+    
+endless_loop:
+    j endless_loop // jump; branches to endless_loop
+    nop // loops so it doesn't read garbage instruction
+.end main // end of main
+
+
+// Author: James Holland
+// Project: Lab 1 Part B: Addition/Subtraction of Unsigned Integers
+ 
+#include <xc.h>
+
+.global main
+.set noreorder
+    
+.data
+    var_a: .word 0x7FFFFFFF
+    var_b: .word 0x10000000
+    var_c: .space 4
+    var_d: .space 4
+
+.text
+.ent main
+main:
+    // initializing var_c = 0x20000000
+    la t0, var_c // load address; &var_c -> $t0
+    li t1, 0x20000000 // load immediate; 0x20000000 -> var_c
+    sw t1, 0(t0)
+    
+    // var_d = var_a + var_b - var_c
+    la t2, var_a 
+    lw t2, 0(t2) 
+    la t4, var_b
+    lw t4, 0(t4)
+    
+    addu t2, t2, t4 // var_a + var_b -> $t1
+    subu t2, t2, t1 // $t1 - $t0 -> $t0
+    
+    la t3, var_d // load address; &var_d -> $t3
+    sw t2, 0(t3) // store word $t3 -> $t0
+    
+end_loop:
+    j end_loop
+    nop
+.end main
+    
+
+// Author: James Holland
+// Project: Lab 1 Part C: Addition of Signed Integers
+#include <xc.h>
+    
+.global main
+.set noreorder
+
+.data
+    var_a: .word 0x7FFFFFFF
+    var_b: .word 0x10000000
+    var_c: .space 4
+ 
+.text
+.ent main
+main:
+    // var_c = var_a + var_b assuming signed values
+    
+    li t0, 0x10000000 // load immediate; moved value of var_a into t0
+    la t1,var_b // load address; loading the address of var_b into t1
+    sw t0,0(t1) // putting the address of t0 into t1
+     
+    la t1, var_a // load immediate; moved value of var_a into t1
+    lw t1,0(t1) // load word; loading address of t1 into t1
+
+    add t0, t0, t1 // adding up t0 + t1 into t0
+    
+    la t1,var_c // putting address var_c into t1
+    sw t0, 0(t1) // store word: t0 into t1
+    
+end_loop:
+    j end_loop
+    nop
+.end main
